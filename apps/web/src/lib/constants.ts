@@ -1,0 +1,35 @@
+/** Web-only constants. Constants the mobile app also uses live in `@zimple/shared`. */
+
+export const ROUTES = {
+  home: "/",
+  createAccount: "/createAccount",
+} as const;
+
+/** Layered radial gradients from the Figma frame (teal top-left fading to deep blue). */
+export const AUTH_BACKGROUND = [
+  "radial-gradient(ellipse 832px 645px at 85% 15%, rgba(10,240,185,0.45) 0%, rgba(10,240,185,0) 65%)",
+  "radial-gradient(circle 500px at 10% 85%, rgba(0,122,255,0.4) 0%, rgba(0,122,255,0) 70%)",
+  "radial-gradient(ellipse 512px 469px at 75% 80%, rgba(0,212,180,0.25) 0%, rgba(0,212,180,0) 60%)",
+  "radial-gradient(circle 1516px at 15% 10%, #00e5c9 0%, #00b4d8 28%, #008de2 45%, #0066eb 62%, #004ec9 81%, #0036a7 100%)",
+].join(", ");
+
+// Shared with the mobile app; re-exported so web code imports everything from "@/lib/constants".
+export {
+  APP_DESCRIPTION,
+  APP_NAME,
+  APP_TAGLINE,
+  BRAND_MARK,
+  CALLING_CODES,
+  COPYRIGHT_NOTICE,
+  COUNTRIES,
+  CREATE_ACCOUNT_DEFAULTS,
+  CREATE_ACCOUNT_FIELDS,
+  CREATE_ACCOUNT_SUBMIT_LABEL,
+  CREATE_ACCOUNT_SUBTITLE,
+  FORM_TEXT,
+  PASSWORD_STRENGTH_COLORS,
+  SELECTED_PLAN,
+  SIGNUP_STEPS,
+  SIGNUP_TEXT,
+  TRUST_BADGES,
+} from "@zimple/shared";

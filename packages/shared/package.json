@@ -2,16 +2,17 @@
   "name": "@zimple/shared",
   "version": "0.1.0",
   "private": true,
-  "description": "Code shared by the web app and mobile apps.",
-  "main": "src/index.ts",
-  "types": "src/index.ts",
+  "description": "Constants, validation, store and helpers shared by the web and mobile apps.",
+  "main": "src/shared.ts",
+  "types": "src/shared.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/shared.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@reduxjs/toolkit": "^2.16.0",
     "axios": "^1.13.0",
     "zod": "^4.0.0"
   },

@@ -1,7 +1,6 @@
+import { redirect } from "next/navigation";
+import { ROUTES } from "@/lib/constants";
+
 export default function Home() {
-  return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="font-heading text-5xl font-bold text-foreground">ERP</h1>
-    </main>
-  );
+  redirect(ROUTES.createAccount);
 }
