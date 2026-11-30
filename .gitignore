@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+dist
+build
+.expo
+*.tsbuildinfo
+.env
+.env*.local
+.DS_Store
+# native builds (Expo prebuild)
+apps/*/android
+apps/*/ios
