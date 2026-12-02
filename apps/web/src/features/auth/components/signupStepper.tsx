@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { SIGNUP_STEPS, SIGNUP_TEXT } from "@/lib/constants";
-import { getStepProgress } from "@zimple/shared";
+import { getStepProgress, getStepStatus } from "@zimple/shared";
 import { StepIndicator } from "./stepIndicator";
 
 /** Steps with a progress line between them; `current` is 0-based. */
@@ -18,7 +18,7 @@ export function SignupStepper({ current }: { current: number }) {
               </div>
             </div>
           )}
-          <StepIndicator number={index + 1} label={label} active={index === current} />
+          <StepIndicator number={index + 1} label={label} status={getStepStatus(index, current)} />
         </Fragment>
       ))}
     </nav>

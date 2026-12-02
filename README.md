@@ -2,10 +2,10 @@
 
 Monorepo for the Zimple ERP frontends, built to the client's SRD v3.0:
 - **`apps/web`**: Next.js + React + TypeScript (back-office ERP and browser POS)
-- **`apps/mobile-app`**: React Native (Expo) + TypeScript (mobile app, Android + iOS)
-- **`packages/shared`**: code shared by both: constants, validation, Redux store and helpers
+- **`apps/mobile-app`**: empty placeholder (mobile code removed; web only for now)
+- **`packages/shared`**: code shared across apps: constants, validation, Redux store and helpers
 
-Both apps have the Create Account screen (`/createAccount`), sharing their constants, validation and helpers through `packages/shared`.
+The web app has the Create Account screen (`/createAccount`), using constants, validation and helpers from `packages/shared`.
 
 ## Getting started
 
@@ -13,5 +13,4 @@ Both apps have the Create Account screen (`/createAccount`), sharing their const
 nvm use            # Node 22 LTS
 npm install
 npm run dev:web    # http://localhost:3000
-npm run dev:mobile # Expo dev server for the mobile app
 ```

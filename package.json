@@ -12,7 +12,6 @@
   "scripts": {
     "dev:web": "npm run dev -w @zimple/web",
     "build:web": "npm run build -w @zimple/web",
-    "dev:mobile": "npm run start -w @zimple/mobile-app",
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"
   }

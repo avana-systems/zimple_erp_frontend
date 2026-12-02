@@ -12,8 +12,22 @@ export const SIGNUP_TEXT = {
   termsOfService: 'Terms of Service',
   privacyPolicy: 'Privacy Policy',
   termsConsent: 'and consent to receiving vital business alerts via SMS/WhatsApp.',
-  accountCreatedFor: 'Account created for',
-  nextStepComing: '(step 2) will be added next.',
+} as const;
+
+/** Text on the Business Setup screen that doesn't belong to a single form field. */
+export const SETUP_BUSINESS_TEXT = {
+  autoFetch: 'Auto-fetch from GST Portal',
+  verified: 'Verified',
+  eInvoicingIntro: 'Enable',
+  eInvoicingHighlight: 'Automated E-Invoicing & E-Way Bill Generation',
+  eInvoicingOutro: 'via Govt NIC direct API connector for this GSTIN.',
+  noteLabel: 'Note:',
+  note: 'One location as Primary Office will be created by default upon registration of this business.',
+  backToCreateAccount: 'Back to Create Account',
+  saveDraft: 'Save as Draft',
+  draftSaved: 'Draft saved',
+  businessSavedFor: 'Business details saved for',
+  dashboardComing: 'The dashboard will be added next.',
 } as const;
 
 /** Text used inside the reusable form components. */

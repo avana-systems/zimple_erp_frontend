@@ -2,7 +2,7 @@
   "name": "@zimple/shared",
   "version": "0.1.0",
   "private": true,
-  "description": "Constants, validation, store and helpers shared by the web and mobile apps.",
+  "description": "Constants, validation, store, hooks and helpers shared by the web and mobile apps.",
   "main": "src/shared.ts",
   "types": "src/shared.ts",
   "exports": {
@@ -18,5 +18,9 @@
   },
   "devDependencies": {
     "typescript": "^5"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-hook-form": "^7.92.0"
   }
 }

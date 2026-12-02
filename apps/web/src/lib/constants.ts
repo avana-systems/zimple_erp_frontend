@@ -3,6 +3,7 @@
 export const ROUTES = {
   home: "/",
   createAccount: "/createAccount",
+  setupBusiness: "/setupBusiness",
 } as const;
 
 /** Layered radial gradients from the Figma frame (teal top-left fading to deep blue). */
@@ -19,6 +20,8 @@ export {
   APP_NAME,
   APP_TAGLINE,
   BRAND_MARK,
+  BUSINESS_CONSTITUTIONS,
+  BUSINESS_INDUSTRIES,
   CALLING_CODES,
   COPYRIGHT_NOTICE,
   COUNTRIES,
@@ -27,8 +30,15 @@ export {
   CREATE_ACCOUNT_SUBMIT_LABEL,
   CREATE_ACCOUNT_SUBTITLE,
   FORM_TEXT,
+  INDIAN_STATES,
   PASSWORD_STRENGTH_COLORS,
+  POS_COUNTER_OPTIONS,
   SELECTED_PLAN,
+  SETUP_BUSINESS_DEFAULTS,
+  SETUP_BUSINESS_FIELDS,
+  SETUP_BUSINESS_SUBMIT_LABEL,
+  SETUP_BUSINESS_SUBTITLE,
+  SETUP_BUSINESS_TEXT,
   SIGNUP_STEPS,
   SIGNUP_TEXT,
   TRUST_BADGES,
