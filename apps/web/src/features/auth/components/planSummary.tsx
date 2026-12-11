@@ -4,24 +4,20 @@ import { formatPlanDetails } from "@zimple/shared";
 /** Glass box showing the plan picked before sign-up. */
 export function PlanSummary() {
   return (
-    <section className="mb-4 flex flex-col gap-2 rounded-2xl border border-white/25 bg-white/15 px-4 py-2.5 shadow-lg backdrop-blur-md">
-      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-        <span className="relative flex size-2.5">
-          <span className="absolute inset-0 animate-ping rounded-full bg-cyan-300 opacity-75" />
-          <span className="relative size-2.5 rounded-full bg-cyan-200" />
-        </span>
-        <p className="text-sm leading-5 tracking-[0.35px] text-white">
-          <span className="font-bold">{SELECTED_PLAN.name}</span>{" "}
-          <span className="text-cyan-100">
-            — {formatPlanDetails(SELECTED_PLAN)}
-          </span>
-        </p>
-        <span className="rounded-full border border-emerald-300/30 bg-emerald-400/30 px-2 text-[11px] leading-5 font-semibold text-emerald-100">
+    <section className="mx-4 mb-4 flex flex-col gap-1.5 rounded-2xl border border-white/25 bg-white/15 p-[15px] shadow-sm backdrop-blur-md">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
+        <span aria-hidden className="size-2 rounded-full bg-teal-300" />
+        <p className="text-sm leading-5 font-semibold text-white">{SELECTED_PLAN.name}</p>
+        <p className="text-xs leading-4 text-white/80">— {formatPlanDetails(SELECTED_PLAN)}</p>
+        <span className="rounded-full border border-white/30 bg-white/25 px-[9px] py-[3px] text-[10px] leading-4 font-semibold text-white">
           {SELECTED_PLAN.trialDays}
           {SIGNUP_TEXT.freeTrialSuffix}
         </span>
       </div>
-      <button type="button" className="self-start text-xs leading-4 font-semibold text-cyan-200 underline">
+      <button
+        type="button"
+        className="self-start pl-4 text-xs leading-4 font-medium text-white/80 underline decoration-white/50 hover:text-white"
+      >
         {SIGNUP_TEXT.changePlan}
       </button>
     </section>

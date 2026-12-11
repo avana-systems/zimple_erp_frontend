@@ -5,13 +5,19 @@ import type { SetupBusinessInput, SetupBusinessValues } from '../schemas/setupBu
 /** Step 1 details kept for step 2. The password is never stored in Redux. */
 export type CreatedAccount = Omit<CreateAccountValues, 'password'>;
 
-type SignupState = {
+/** The part of sign-up progress an app may save between page loads. */
+export type SavedSignup = {
   account: CreatedAccount | null;
   business: SetupBusinessValues | null;
   businessDraft: SetupBusinessInput | null;
 };
 
-const initialState: SignupState = { account: null, business: null, businessDraft: null };
+type SignupState = SavedSignup & {
+  /** True once the app has loaded any saved progress, so pages know the state is final. */
+  restored: boolean;
+};
+
+const initialState: SignupState = { account: null, business: null, businessDraft: null, restored: false };
 
 export const signupSlice = createSlice({
   name: 'signup',
@@ -27,10 +33,15 @@ export const signupSlice = createSlice({
     businessDraftSaved(state, action: PayloadAction<SetupBusinessInput>) {
       state.businessDraft = action.payload;
     },
+    /** Loads progress saved earlier (or nothing), then marks the state as final. */
+    signupRestored(state, action: PayloadAction<SavedSignup | null>) {
+      if (action.payload) Object.assign(state, action.payload);
+      state.restored = true;
+    },
     signupReset() {
-      return initialState;
+      return { ...initialState, restored: true };
     },
   },
 });
 
-export const { accountCreated, businessDraftSaved, businessSaved, signupReset } = signupSlice.actions;
+export const { accountCreated, businessDraftSaved, businessSaved, signupReset, signupRestored } = signupSlice.actions;

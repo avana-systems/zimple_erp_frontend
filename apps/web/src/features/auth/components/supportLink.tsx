@@ -1,14 +1,14 @@
-import { Headset } from "lucide-react";
+import { CircleHelp } from "lucide-react";
 import { SIGNUP_TEXT } from "@/lib/constants";
 
-/** "Need Assistance?" pill in the header. The label is hidden on small screens. */
+/** "Need Assistance?" glass pill in the header. The label is hidden on small screens. */
 export function SupportLink() {
   return (
     <a
       href="#"
-      className="flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-medium text-cyan-50 backdrop-blur-md hover:bg-white/20"
+      className="flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-[15px] py-[7px] text-xs leading-4 font-medium text-white shadow-sm backdrop-blur-md hover:bg-white/25"
     >
-      <Headset className="size-4" aria-hidden />
+      <CircleHelp className="size-3.5" aria-hidden />
       <span className="hidden sm:inline">{SIGNUP_TEXT.needAssistance}</span>
     </a>
   );

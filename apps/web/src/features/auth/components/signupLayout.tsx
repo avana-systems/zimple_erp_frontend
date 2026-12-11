@@ -6,12 +6,12 @@ import { PlanSummary } from "./planSummary";
 import { SignupStepper } from "./signupStepper";
 import { TrustBadges } from "./trustBadges";
 
-type SignupLayoutProps = { step: number; children: ReactNode };
+type SignupLayoutProps = { step: number; children: ReactNode; /** CSS background-image; defaults to the Owner Registration gradient. */ background?: string };
 
 /** Frame shared by every sign-up step: background, header, plan, stepper, badges and footer. */
-export function SignupLayout({ step, children }: SignupLayoutProps) {
+export function SignupLayout({ step, children, background }: SignupLayoutProps) {
   return (
-    <AuthBackground>
+    <AuthBackground background={background}>
       <AuthHeader />
       <main className="mx-auto flex w-full max-w-[576px] flex-col">
         <PlanSummary />

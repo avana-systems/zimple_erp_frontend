@@ -24,7 +24,7 @@ export function GstinField({ verified }: { verified: boolean }) {
         <button
           type="button"
           onClick={() => trigger("gstin")}
-          className="flex shrink-0 items-center gap-1 text-[11px] leading-4 font-semibold text-teal-700 hover:underline"
+          className="flex shrink-0 items-center gap-1 text-2xs font-semibold text-teal-700 hover:underline"
         >
           <RefreshCw aria-hidden className="size-3" />
           {SETUP_BUSINESS_TEXT.autoFetch}
@@ -37,13 +37,13 @@ export function GstinField({ verified }: { verified: boolean }) {
           maxLength={15}
           autoComplete="off"
           placeholder={SETUP_BUSINESS_FIELDS.gstin.placeholder}
-          className="pr-24 font-semibold tracking-[0.7px] uppercase placeholder:font-normal placeholder:tracking-normal placeholder:normal-case"
+          className="pt-2 pr-20 pb-[9px] text-sm leading-5 font-semibold tracking-[0.7px] uppercase placeholder:font-normal placeholder:tracking-normal placeholder:normal-case"
           aria-invalid={!!error}
           aria-describedby={getErrorId("gstin", !!error)}
           {...register("gstin")}
         />
         {verified && (
-          <span className="absolute right-1 bottom-2 flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[10px] leading-[15px] font-bold text-emerald-700">
+          <span className="absolute right-1 bottom-2 flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-3xs font-bold text-emerald-700">
             <span aria-hidden className="size-1.5 rounded-full bg-emerald-500" />
             {SETUP_BUSINESS_TEXT.verified}
           </span>

@@ -2,7 +2,7 @@ import { COPYRIGHT_NOTICE } from "@/lib/constants";
 
 export function AuthFooter() {
   return (
-    <footer className="py-4 text-center text-xs leading-4 text-cyan-100/70">
+    <footer className="pt-3 text-center text-3xs text-white/70">
       {COPYRIGHT_NOTICE}
     </footer>
   );

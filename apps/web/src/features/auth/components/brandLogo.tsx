@@ -5,16 +5,15 @@ import { APP_TAGLINE, BRAND_MARK, ROUTES } from "@/lib/constants";
 export function BrandLogo() {
   return (
     <Link href={ROUTES.createAccount} className="flex items-center gap-2.5">
-      <span className="flex size-9 items-center justify-center rounded-xl bg-white text-xl font-extrabold tracking-[-1px] shadow-md">
-        <span className="text-teal-600">{BRAND_MARK.initial}</span>
-        <span className="text-cyan-500">.</span>
+      <span className="flex size-9 items-center justify-center rounded-xl bg-white text-xl leading-7 font-bold tracking-[-0.5px] text-teal-600 shadow-sm">
+        {BRAND_MARK.initial}.
       </span>
-      <span className="flex flex-col">
-        <span className="text-xl leading-5 font-bold tracking-[-0.5px] text-white">
+      <span className="flex flex-col gap-0.5">
+        <span className="text-base leading-4 font-extrabold tracking-[-0.4px] text-white">
           {BRAND_MARK.wordmark}
-          <span className="text-emerald-200">{BRAND_MARK.wordmarkAccent}</span>
+          {BRAND_MARK.wordmarkAccent}
         </span>
-        <span className="text-[10px] leading-[15px] font-semibold tracking-[0.5px] text-cyan-100 uppercase">
+        <span className="text-[9px] leading-[13.5px] font-semibold tracking-[0.9px] text-teal-100 uppercase">
           {APP_TAGLINE}
         </span>
       </span>

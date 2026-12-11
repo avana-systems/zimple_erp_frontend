@@ -4,6 +4,7 @@ import { useGstinAutofill, type SetupBusinessInput } from "@zimple/shared";
 import { FormCheckbox } from "@/components/form/formCheckbox";
 import { FormSelectField } from "@/components/form/formSelectField";
 import { FormTextField } from "@/components/form/formTextField";
+import { FieldRow } from "@/components/form/fieldRow";
 import {
   BUSINESS_CONSTITUTIONS,
   BUSINESS_INDUSTRIES,
@@ -13,6 +14,7 @@ import {
 } from "@/lib/constants";
 import { EInvoicingCheckbox } from "./eInvoicingCheckbox";
 import { GstinField } from "./gstinField";
+import { PincodeField } from "./pincodeField";
 
 type Values = SetupBusinessInput;
 
@@ -26,10 +28,10 @@ export function SetupBusinessFields() {
     <>
       <FormTextField<Values> name="legalName" label={F.legalName.label} required autoComplete="organization" placeholder={F.legalName.placeholder} />
 
-      <div className="flex flex-col gap-5 sm:flex-row sm:gap-4">
+      <FieldRow>
         <FormSelectField<Values> name="constitution" label={F.constitution.label} required options={BUSINESS_CONSTITUTIONS} />
         <FormSelectField<Values> name="industry" label={F.industry.label} required options={BUSINESS_INDUSTRIES} />
-      </div>
+      </FieldRow>
 
       <div className="flex flex-col gap-2">
         {!noGstin && <GstinField verified={gstinVerified} />}
@@ -38,7 +40,7 @@ export function SetupBusinessFields() {
         </FormCheckbox>
       </div>
 
-      <div className="flex flex-col gap-5 sm:flex-row sm:gap-4">
+      <FieldRow>
         <FormTextField<Values>
           name="pan"
           label={F.pan.label}
@@ -47,24 +49,16 @@ export function SetupBusinessFields() {
           readOnly={gstinVerified}
           description={gstinVerified ? F.pan.autoDescription : undefined}
           placeholder={F.pan.placeholder}
-          className="tracking-[0.7px] uppercase read-only:bg-slate-50 placeholder:tracking-normal placeholder:normal-case"
+          className="tracking-[0.7px] uppercase placeholder:tracking-normal placeholder:normal-case"
         />
         <FormSelectField<Values> name="posCounters" label={F.posCounters.label} required options={POS_COUNTER_OPTIONS} />
-      </div>
+      </FieldRow>
 
       <FormTextField<Values> name="address" label={F.address.label} required autoComplete="street-address" placeholder={F.address.placeholder} />
       <FormTextField<Values> name="locality" label={F.locality.label} hint={F.locality.hint} placeholder={F.locality.placeholder} />
 
       <div className="grid gap-5 sm:grid-cols-3 sm:gap-4">
-        <FormTextField<Values>
-          name="pincode"
-          label={F.pincode.label}
-          required
-          inputMode="numeric"
-          maxLength={6}
-          autoComplete="postal-code"
-          placeholder={F.pincode.placeholder}
-        />
+        <PincodeField gstinVerified={gstinVerified} />
         <FormTextField<Values> name="city" label={F.city.label} required autoComplete="address-level2" placeholder={F.city.placeholder} />
         <FormSelectField<Values> name="state" label={F.state.label} required options={INDIAN_STATES} />
       </div>

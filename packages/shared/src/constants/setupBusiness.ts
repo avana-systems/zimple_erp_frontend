@@ -1,37 +1,53 @@
 import type { SetupBusinessInput } from '../schemas/setupBusinessSchema';
 
+export const SETUP_BUSINESS_TITLE = 'Business Registration';
 export const SETUP_BUSINESS_SUBTITLE = 'Set up legal entity, GSTIN, and primary registered address';
 
+/** Dropdown values match the backend's (GET /business-masters/registration-options): value is sent, label is shown. */
 export const BUSINESS_CONSTITUTIONS = [
   { value: '', label: 'Select constitution' },
-  { value: 'sole-proprietorship', label: 'Sole Proprietorship' },
+  { value: 'sole_proprietorship', label: 'Sole Proprietorship' },
   { value: 'partnership', label: 'Partnership Firm' },
   { value: 'llp', label: 'Limited Liability Partnership (LLP)' },
-  { value: 'private-limited', label: 'Private Limited Company' },
-  { value: 'public-limited', label: 'Public Limited Company' },
+  { value: 'private_limited', label: 'Private Limited Company' },
+  { value: 'public_limited', label: 'Public Limited Company' },
+  { value: 'opc', label: 'One Person Company (OPC)' },
   { value: 'huf', label: 'Hindu Undivided Family (HUF)' },
-  { value: 'trust-society', label: 'Trust / Society' },
+  { value: 'trust_society', label: 'Trust / Society' },
+  { value: 'other', label: 'Other' },
 ] as const;
 
 export const BUSINESS_INDUSTRIES = [
   { value: '', label: 'Select industry' },
-  { value: 'fmcg-grocery', label: 'FMCG & Wholesale Grocery' },
-  { value: 'retail-store', label: 'Retail Store / Supermarket' },
-  { value: 'distribution', label: 'Distribution & Stockist' },
-  { value: 'trading', label: 'General Trading' },
-  { value: 'pharma', label: 'Pharma & Medical' },
-  { value: 'electronics', label: 'Electronics & Appliances' },
-  { value: 'apparel', label: 'Apparel & Footwear' },
+  { value: 'fmcg_wholesale_grocery', label: 'FMCG & Wholesale Grocery' },
+  { value: 'supermarket_retail', label: 'Supermarket / Retail Store' },
+  { value: 'pharmacy', label: 'Pharmacy & Medical Store' },
+  { value: 'apparel_footwear', label: 'Apparel & Footwear' },
+  { value: 'electronics_appliances', label: 'Electronics & Appliances' },
+  { value: 'hardware_building', label: 'Hardware & Building Materials' },
+  { value: 'restaurant_food', label: 'Restaurant & Food Service' },
+  { value: 'bakery_sweets', label: 'Bakery & Sweets' },
+  { value: 'stationery_books', label: 'Stationery & Books' },
+  { value: 'jewellery', label: 'Jewellery' },
+  { value: 'auto_parts', label: 'Automobile Parts' },
+  { value: 'distribution', label: 'Distribution / Stockist' },
+  { value: 'manufacturing', label: 'Manufacturing' },
   { value: 'other', label: 'Other' },
 ] as const;
 
 export const POS_COUNTER_OPTIONS = [
   { value: '', label: 'Select counters' },
-  { value: '1', label: '1 Counter (Single-till POS)' },
-  { value: '2-5', label: '2 to 5 Counters (Multi-till POS)' },
-  { value: '6-10', label: '6 to 10 Counters' },
-  { value: '10+', label: 'More than 10 Counters' },
+  { value: '1', label: 'Single Counter' },
+  { value: '2_5', label: '2 to 5 Counters (Multi-till POS)' },
+  { value: '6_10', label: '6 to 10 Counters' },
+  { value: '11_plus', label: 'More than 10 Counters / Multi-outlet' },
 ] as const;
+
+/** The values the backend accepts (the options above minus the empty placeholder). */
+type OptionValue<T extends readonly { value: string }[]> = Exclude<T[number]['value'], ''>;
+export type ConstitutionOfBusiness = OptionValue<typeof BUSINESS_CONSTITUTIONS>;
+export type IndustryCategory = OptionValue<typeof BUSINESS_INDUSTRIES>;
+export type PosCounterRange = OptionValue<typeof POS_COUNTER_OPTIONS>;
 
 /** States and union territories with their GST state codes (the first 2 digits of a GSTIN). */
 export const INDIAN_STATES = [
@@ -88,7 +104,7 @@ export const SETUP_BUSINESS_FIELDS = {
   },
   posCounters: { label: 'POS Billing Counters / Outlets' },
   address: { label: 'Registered Street Address / Shop No.', placeholder: 'e.g. Shop No. 12, APMC Market Yard' },
-  locality: { label: 'Locality / Landmark', placeholder: 'e.g. Near Vashi Fruit Market', hint: 'Optional' },
+  locality: { label: 'Locality / Landmark', placeholder: 'e.g. Near Vashi Fruit Market', hint: 'optional' },
   pincode: { label: 'Pincode', placeholder: 'e.g. 400705' },
   city: { label: 'City / District', placeholder: 'e.g. Navi Mumbai' },
   state: { label: 'State (Code)' },

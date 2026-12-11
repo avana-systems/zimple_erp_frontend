@@ -2,6 +2,7 @@
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
+import { SessionExpiredRedirect } from "@/features/session/components/sessionExpiredRedirect";
 import { StoreProvider } from "@/store/storeProvider";
 
 export function Providers({ children }: { children: ReactNode }) {
@@ -14,7 +15,10 @@ export function Providers({ children }: { children: ReactNode }) {
   );
   return (
     <StoreProvider>
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+      <QueryClientProvider client={queryClient}>
+        <SessionExpiredRedirect />
+        {children}
+      </QueryClientProvider>
     </StoreProvider>
   );
 }

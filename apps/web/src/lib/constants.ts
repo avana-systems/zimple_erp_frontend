@@ -4,6 +4,7 @@ export const ROUTES = {
   home: "/",
   createAccount: "/createAccount",
   setupBusiness: "/setupBusiness",
+  dashboard: "/dashboard",
 } as const;
 
 /** Layered radial gradients from the Figma frame (teal top-left fading to deep blue). */
@@ -13,6 +14,10 @@ export const AUTH_BACKGROUND = [
   "radial-gradient(ellipse 512px 469px at 75% 80%, rgba(0,212,180,0.25) 0%, rgba(0,212,180,0) 60%)",
   "radial-gradient(circle 1516px at 15% 10%, #00e5c9 0%, #00b4d8 28%, #008de2 45%, #0066eb 62%, #004ec9 81%, #0036a7 100%)",
 ].join(", ");
+
+/** Business Registration frame: one radial gradient, teal at the top-left fading to deep ocean blue. */
+export const BUSINESS_SETUP_BACKGROUND =
+  "radial-gradient(circle 1550px at 10% 20%, #17c4b8 0%, #0891b2 35%, #0284c7 65%, #0369a1 90%, #075985 100%)";
 
 // Shared with the mobile app; re-exported so web code imports everything from "@/lib/constants".
 export {
@@ -30,6 +35,7 @@ export {
   CREATE_ACCOUNT_SUBMIT_LABEL,
   CREATE_ACCOUNT_SUBTITLE,
   FORM_TEXT,
+  HEADER_TEXT,
   INDIAN_STATES,
   PASSWORD_STRENGTH_COLORS,
   POS_COUNTER_OPTIONS,
@@ -39,7 +45,11 @@ export {
   SETUP_BUSINESS_SUBMIT_LABEL,
   SETUP_BUSINESS_SUBTITLE,
   SETUP_BUSINESS_TEXT,
+  SETUP_BUSINESS_TITLE,
   SIGNUP_STEPS,
   SIGNUP_TEXT,
   TRUST_BADGES,
+  VERIFY_EMAIL_DEFAULTS,
+  VERIFY_EMAIL_SUBMIT_LABEL,
+  VERIFY_EMAIL_TITLE,
 } from "@zimple/shared";

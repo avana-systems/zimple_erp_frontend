@@ -11,3 +11,4 @@ build
 # native builds (Expo prebuild)
 apps/*/android
 apps/*/ios
+.claude/
