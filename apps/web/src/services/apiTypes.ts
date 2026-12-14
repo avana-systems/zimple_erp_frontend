@@ -20,3 +20,12 @@ export type TokenPair = {
   /** Access token lifetime in seconds. */
   expires_in: number;
 };
+
+/** A page of a paginated list (GET … ?page=&pageSize=). */
+export type Paginated<T> = {
+  page: number;
+  pageSize: number;
+  total: number;
+  totalPages: number;
+  data: T[];
+};

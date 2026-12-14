@@ -5,7 +5,26 @@ export const ROUTES = {
   createAccount: "/createAccount",
   setupBusiness: "/setupBusiness",
   dashboard: "/dashboard",
+  pos: "/sales/pos",
+  purchaseInvoice: "/purchase/invoice",
+  itemMaster: "/inventory/items",
+  customerMaster: "/customers",
 } as const;
+
+/** Product edition shown next to the brand. */
+export const APP_EDITION = "Enterprise Edition v4.2";
+
+/** Module tabs in the app header, in order. */
+export const NAV_ITEMS = [
+  "Dashboard",
+  "Sales",
+  "Purchase Management",
+  "Inventory Management",
+  "Accounting",
+  "Customer Management",
+  "Reports",
+  "Settings",
+] as const;
 
 /** Layered radial gradients from the Figma frame (teal top-left fading to deep blue). */
 export const AUTH_BACKGROUND = [
@@ -34,6 +53,7 @@ export {
   CREATE_ACCOUNT_FIELDS,
   CREATE_ACCOUNT_SUBMIT_LABEL,
   CREATE_ACCOUNT_SUBTITLE,
+  FOOTER_TEXT,
   FORM_TEXT,
   HEADER_TEXT,
   INDIAN_STATES,

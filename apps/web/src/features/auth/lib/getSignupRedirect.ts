@@ -1,7 +1,7 @@
 import { ROUTES } from "@/lib/constants";
 
 /** Pages that sit behind a sign-up step. */
-export type GuardedPage = "setupBusiness" | "dashboard";
+export type GuardedPage = "setupBusiness" | "dashboard" | "pos" | "purchase" | "inventory" | "customers";
 
 type SignupProgress = { hasAccount: boolean; hasBusiness: boolean };
 

@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 import { TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
-import type { Tone } from "../data/dashboardMock";
-import { Panel } from "./panel";
-import { Pill } from "./pill";
+import type { KpiBadge } from "../lib/dashboardTypes";
+import { Panel } from "@/components/layout/panel";
+import { Pill } from "@/components/layout/pill";
 
 type KpiCardProps = {
   title: string;
-  badge: { text: string; tone: Tone; trend?: boolean };
+  badge?: KpiBadge;
   value: string;
   valueClassName?: string;
   caption: string;
@@ -21,10 +21,12 @@ export function KpiCard({ title, badge, value, valueClassName, caption, captionC
     <Panel className="flex flex-col gap-3 p-3">
       <div className="flex items-start justify-between gap-2">
         <h3 className="max-w-[130px] text-overline font-semibold text-muted-foreground uppercase">{title}</h3>
-        <Pill tone={badge.tone} rounded={badge.tone === "mint" ? "full" : "sm"} className="max-w-24 text-left">
-          {badge.trend && <TrendingUp aria-hidden className="size-3" />}
-          {badge.text}
-        </Pill>
+        {badge && (
+          <Pill tone={badge.tone} rounded={badge.tone === "mint" ? "full" : "sm"} className="max-w-24 text-left">
+            {badge.trend && <TrendingUp aria-hidden className="size-3" />}
+            {badge.text}
+          </Pill>
+        )}
       </div>
       <div className="py-1">
         <p className={cn("font-heading text-[32px] leading-10 font-bold tracking-[-0.8px] text-foreground", valueClassName)}>{value}</p>

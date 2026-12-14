@@ -53,5 +53,13 @@ export const HEADER_TEXT = {
   state: 'State',
   businessUnavailable: 'Business unavailable',
   userUnavailable: 'Signed in',
-  ownerRole: 'Owner',
+  financialYear: (fyLabel: string, quarterLabel: string) => `FY ${fyLabel} (${quarterLabel})`,
+  gstnSynced: 'GSTN Active / E-Invoice Sync OK',
+  gstnNotConnected: 'GSTN: Not Connected',
+  notifications: 'Notifications',
+} as const;
+
+export const FOOTER_TEXT = {
+  synced: (time: string) => `E-Way Bill & E-Invoice Synced (${time})`,
+  notConnected: 'NIC Portal: Not Connected',
 } as const;

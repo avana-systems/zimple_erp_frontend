@@ -142,3 +142,9 @@
     @apply font-sans;
   }
 }
+/* POS receipt: when a receipt is on the page, print only the receipt. */
+@media print {
+  body:has(.pos-receipt) > :not(.pos-receipt) {
+    display: none !important;
+  }
+}

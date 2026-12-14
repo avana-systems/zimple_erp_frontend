@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils/cn";
-import type { KpiRow as KpiRowData } from "../data/dashboardMock";
-import { Pill } from "./pill";
+import type { KpiRowData } from "../lib/dashboardTypes";
+import { Pill } from "@/components/layout/pill";
 
 const ROW_TONES: Record<NonNullable<KpiRowData["tone"]>, string> = {
   danger: "text-destructive",

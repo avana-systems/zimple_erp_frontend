@@ -30,6 +30,10 @@ export const signupSlice = createSlice({
       state.business = action.payload;
       state.businessDraft = null;
     },
+    /** The account turned out to have no business (e.g. the database was reset): register one again. */
+    businessCleared(state) {
+      state.business = null;
+    },
     businessDraftSaved(state, action: PayloadAction<SetupBusinessInput>) {
       state.businessDraft = action.payload;
     },
@@ -44,4 +48,4 @@ export const signupSlice = createSlice({
   },
 });
 
-export const { accountCreated, businessDraftSaved, businessSaved, signupReset, signupRestored } = signupSlice.actions;
+export const { accountCreated, businessCleared, businessDraftSaved, businessSaved, signupReset, signupRestored } = signupSlice.actions;

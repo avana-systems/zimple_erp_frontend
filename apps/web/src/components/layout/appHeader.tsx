@@ -1,17 +1,21 @@
 import Link from "next/link";
-import { Bell, CalendarDays, Plus, Search } from "lucide-react";
-import { ROUTES } from "@/lib/constants";
+import { Bell, Plus, Search } from "lucide-react";
+import { APP_EDITION, HEADER_TEXT, NAV_ITEMS, ROUTES } from "@/lib/constants";
 import { cn } from "@/lib/utils/cn";
-import { COMPANY, CURRENT_USER, NAV_ITEMS } from "@/features/dashboard/data/dashboardMock";
 import { HeaderBusinessSwitcher } from "./headerBusinessSwitcher";
+import { HeaderFinancialYear } from "./headerFinancialYear";
 import { HeaderGstin } from "./headerGstin";
+import { HeaderGstnStatus } from "./headerGstnStatus";
 import { HeaderUser } from "./headerUser";
 
 /**
  * Top bar of the signed-in app: brand, business switcher, search, status chips, user, and module tabs.
- * GSTIN, business and user are live (GET /me, GET /business-masters/current); edition, financial year,
- * GSTN status and notifications are still mock data until the backend has them.
+ * GSTIN, business and user come from GET /me and GET /business-masters/current; financial year and
+ * GSTN status from GET /dashboard/overview. Notifications have no API yet, so the bell shows no count.
  */
+/** Modules that have a page so far. */
+const NAV_ROUTES: Partial<Record<(typeof NAV_ITEMS)[number], string>> = { Dashboard: ROUTES.dashboard, Sales: ROUTES.pos, "Purchase Management": ROUTES.purchaseInvoice, "Inventory Management": ROUTES.itemMaster, "Customer Management": ROUTES.customerMaster };
+
 export function AppHeader({ active = "Dashboard" }: { active?: (typeof NAV_ITEMS)[number] }) {
   return (
     <header className="sticky top-0 z-20 border-b border-muted bg-background/90 px-6 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl">
@@ -21,7 +25,7 @@ export function AppHeader({ active = "Dashboard" }: { active?: (typeof NAV_ITEMS
             <span className="flex items-center gap-1">
               <span className="font-heading text-heading-sm font-semibold text-foreground">LokaERP</span>
               <span className="rounded bg-muted px-1 py-0.5 text-label font-semibold text-primary-strong">
-                {COMPANY.edition}
+                {APP_EDITION}
               </span>
             </span>
             <HeaderGstin />
@@ -44,19 +48,10 @@ export function AppHeader({ active = "Dashboard" }: { active?: (typeof NAV_ITEMS
             <Plus aria-hidden className="size-3" strokeWidth={3} />
             New
           </button>
-          <span className="flex items-center gap-1 rounded-full bg-muted px-2 py-1 text-label font-semibold text-foreground">
-            <CalendarDays aria-hidden className="size-3" />
-            {COMPANY.financialYear}
-          </span>
-          <span className="flex items-center gap-1 rounded-full bg-success-soft px-2 py-1 text-label font-semibold text-mint-foreground">
-            <span aria-hidden className="size-1.5 rounded-full bg-success" />
-            {COMPANY.gstnStatus}
-          </span>
-          <button type="button" aria-label={`${CURRENT_USER.notifications} notifications`} className="relative flex size-8 items-center justify-center rounded-lg hover:bg-secondary">
+          <HeaderFinancialYear />
+          <HeaderGstnStatus />
+          <button type="button" aria-label={HEADER_TEXT.notifications} className="relative flex size-8 items-center justify-center rounded-lg hover:bg-secondary">
             <Bell aria-hidden className="size-4 text-muted-foreground" />
-            <span className="absolute top-0.5 right-0.5 flex size-4 items-center justify-center rounded-full bg-destructive text-[10px] leading-none font-bold text-white">
-              {CURRENT_USER.notifications}
-            </span>
           </button>
           <span aria-hidden className="h-6 w-px bg-border" />
           <HeaderUser />
@@ -67,7 +62,7 @@ export function AppHeader({ active = "Dashboard" }: { active?: (typeof NAV_ITEMS
         {NAV_ITEMS.map((item) => (
           <Link
             key={item}
-            href={item === "Dashboard" ? ROUTES.dashboard : "#"}
+            href={NAV_ROUTES[item] ?? "#"}
             aria-current={item === active ? "page" : undefined}
             className={cn(
               "shrink-0 rounded-lg px-3 py-1.5 whitespace-nowrap",
