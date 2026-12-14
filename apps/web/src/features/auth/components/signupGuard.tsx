@@ -2,7 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { selectCreatedAccount, selectSavedBusiness, selectSignupRestored } from "@zimple/shared";
+import { selectCreatedAccount, selectSavedBusiness, selectSignedInSession, selectSignupRestored } from "@zimple/shared";
 import { useHydrated } from "@/lib/hooks/useHydrated";
 import { tokenStorage } from "@/services/tokenStorage";
 import { useAppSelector } from "@/store/useAppSelector";
@@ -12,7 +12,7 @@ import { getSignupRedirect, type GuardedPage } from "../lib/getSignupRedirect";
 const SKIP_GUARD = process.env.NEXT_PUBLIC_SKIP_SIGNUP_GUARD === "true";
 
 /**
- * Keeps sign-up in order: Owner Registration → Business Registration → Dashboard.
+ * Keeps sign-up in order: Owner Registration (or Sign In) → Business Registration → Dashboard.
  * Renders nothing until saved progress has loaded, then either shows the page or sends the person
  * to the first step they have not finished.
  */
@@ -20,9 +20,10 @@ export function SignupGuard({ page, children }: { page: GuardedPage; children: R
   const router = useRouter();
   const hydrated = useHydrated();
   const restored = useAppSelector(selectSignupRestored) && hydrated;
-  // Owner step is done only with saved details AND a login session (refresh token from verifying the email).
-  const hasAccount = !!useAppSelector(selectCreatedAccount) && hydrated && !!tokenStorage.getRefreshToken();
-  const hasBusiness = !!useAppSelector(selectSavedBusiness);
+  const session = useAppSelector(selectSignedInSession);
+  // Owner step is done with a login session (refresh token) AND either sign-up details or a Sign In.
+  const hasAccount = (!!useAppSelector(selectCreatedAccount) || !!session) && hydrated && !!tokenStorage.getRefreshToken();
+  const hasBusiness = !!useAppSelector(selectSavedBusiness) || !!session?.businessId;
   const target = SKIP_GUARD ? null : getSignupRedirect(page, { hasAccount, hasBusiness });
 
   useEffect(() => {

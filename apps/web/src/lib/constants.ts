@@ -3,6 +3,7 @@
 export const ROUTES = {
   home: "/",
   createAccount: "/createAccount",
+  signIn: "/signIn",
   setupBusiness: "/setupBusiness",
   dashboard: "/dashboard",
   pos: "/sales/pos",
@@ -68,6 +69,7 @@ export {
   SETUP_BUSINESS_TITLE,
   SIGNUP_STEPS,
   SIGNUP_TEXT,
+  SIGN_IN_TEXT,
   TRUST_BADGES,
   VERIFY_EMAIL_DEFAULTS,
   VERIFY_EMAIL_SUBMIT_LABEL,

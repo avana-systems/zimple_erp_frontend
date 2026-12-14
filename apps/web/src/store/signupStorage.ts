@@ -14,9 +14,9 @@ export const signupStorage = {
     }
   },
 
-  save({ account, business, businessDraft }: SavedSignup) {
+  save({ account, business, businessDraft, session }: SavedSignup) {
     try {
-      sessionStorage.setItem(SIGNUP_STORAGE_KEY, JSON.stringify({ account, business, businessDraft } satisfies SavedSignup));
+      sessionStorage.setItem(SIGNUP_STORAGE_KEY, JSON.stringify({ account, business, businessDraft, session } satisfies SavedSignup));
     } catch {
       // Storage blocked or full: progress just won't survive a reload.
     }

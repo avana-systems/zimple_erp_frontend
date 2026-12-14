@@ -23,6 +23,26 @@ export const SIGNUP_TEXT = {
   verifying: 'Verifying…',
 } as const;
 
+/** The Sign In page. */
+export const SIGN_IN_TEXT = {
+  pageTitle: 'Sign In',
+  title: 'Welcome Back',
+  subtitle: 'Sign in to your ERP account',
+  identifierLabel: 'Email, Mobile or Username',
+  identifierPlaceholder: 'vikram@company.com',
+  passwordLabel: 'Password',
+  passwordPlaceholder: 'Enter your password',
+  submit: 'Sign In',
+  submitting: 'Signing in…',
+  noAccount: "Don't have an account?",
+  createAccount: 'Create one',
+  mfaTitle: 'Two-Step Verification',
+  mfaSubtitle: 'Enter the 6-digit code from your authenticator app',
+  mfaLabel: 'Authentication code',
+  mfaSubmit: 'Verify & Sign In',
+  mfaBack: 'Use a different account',
+} as const;
+
 /** Text on the Business Setup screen that doesn't belong to a single form field. */
 export const SETUP_BUSINESS_TEXT = {
   autoFetch: 'Auto-fetch from GST Portal',
