@@ -8,7 +8,6 @@ import { PosPanelTitle } from "@/features/pos/components/posPanelTitle";
 import { formatQty } from "@/features/pos/lib/formatQty";
 import type { PurchaseSettlement } from "@/services/purchaseService";
 import { usePurchaseBill } from "../hooks/usePurchaseBill";
-import { estimateLineTotal } from "../lib/estimateLineTotal";
 import { sumLineQty } from "../lib/sumLineQty";
 import { ImportMenu } from "./importMenu";
 import { InwardEmptyState } from "./inwardEmptyState";
@@ -94,7 +93,7 @@ export function InwardItemsPanel(props: InwardItemsPanelProps) {
                 key={line.key}
                 index={index}
                 line={line}
-                totalPaise={preview ? toPaise(preview.lines[index]?.line_total) : estimateLineTotal(line)}
+                totalPaise={toPaise(preview?.lines[index]?.line_total)}
                 onChange={(field, value) => dispatch({ type: "updateLine", key: line.key, field, value })}
                 onRemove={() => dispatch({ type: "removeLine", key: line.key })}
               />

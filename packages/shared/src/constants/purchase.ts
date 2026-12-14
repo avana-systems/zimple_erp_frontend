@@ -153,6 +153,7 @@ export const PURCHASE_TEXT = {
   needsSupplier: 'Select Supplier',
   calculating: 'Calculating…',
   ready: 'Ready to Post',
+  estimated: 'Estimated',
   subtotal: 'Subtotal (Taxable Value)',
   tradeDiscount: 'Trade Discount / Scheme',
   inputCgst: 'Input CGST',

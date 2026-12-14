@@ -14,6 +14,8 @@ import { PaymentTermsPicker } from "./paymentTermsPicker";
 
 type PurchaseSettlementPanelProps = {
   preview: PurchaseSettlement | undefined;
+  /** The figures are the browser estimate, not the backend preview yet. */
+  estimated: boolean;
   calculating: boolean;
   problem: string | null;
   posting: boolean;
@@ -21,14 +23,14 @@ type PurchaseSettlementPanelProps = {
   onPost: () => void;
 };
 
-/** Settlement & Terms: backend-computed subtotal, discount, input GST, rounding and net payable; payment terms and Post (F10). */
-export function PurchaseSettlementPanel({ preview, calculating, problem, posting, canPost, onPost }: PurchaseSettlementPanelProps) {
+/** Settlement & Terms: subtotal (browser estimate until the backend preview arrives), discount, input GST, rounding and net payable; payment terms and Post (F10). */
+export function PurchaseSettlementPanel({ preview, estimated, calculating, problem, posting, canPost, onPost }: PurchaseSettlementPanelProps) {
   const { bill } = usePurchaseBill();
   const supplier = useSupplierPanel().data;
   const empty = bill.lines.length === 0;
   const slabs = preview?.summary.tax_slabs;
   const rounding = toPaise(preview?.round_off);
-  const status = empty ? PURCHASE_TEXT.awaitingItems : !bill.supplierId ? PURCHASE_TEXT.needsSupplier : calculating ? PURCHASE_TEXT.calculating : preview ? PURCHASE_TEXT.ready : PURCHASE_TEXT.awaitingItems;
+  const status = empty ? PURCHASE_TEXT.awaitingItems : !bill.supplierId ? PURCHASE_TEXT.needsSupplier : calculating ? PURCHASE_TEXT.calculating : estimated ? PURCHASE_TEXT.estimated : preview ? PURCHASE_TEXT.ready : PURCHASE_TEXT.awaitingItems;
   const amount = (value: string | undefined) => formatRupees(toPaise(value));
 
   return (

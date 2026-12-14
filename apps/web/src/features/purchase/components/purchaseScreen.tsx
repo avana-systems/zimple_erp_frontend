@@ -13,6 +13,7 @@ import { usePurchaseBill } from "../hooks/usePurchaseBill";
 import { usePurchaseContext } from "../hooks/usePurchaseContext";
 import { usePurchaseLocation } from "../hooks/usePurchaseLocation";
 import { usePurchasePreview } from "../hooks/usePurchasePreview";
+import { usePurchaseSettlement } from "../hooks/usePurchaseSettlement";
 import { usePurchaseShortcuts } from "../hooks/usePurchaseShortcuts";
 import { useRecallPurchaseBill } from "../hooks/useRecallPurchaseBill";
 import { getPostProblem } from "../lib/getPostProblem";
@@ -28,13 +29,15 @@ import { SupplierCard } from "./supplierCard";
 
 /**
  * Purchase Invoice entry: supplier, scan / search, the inward grid, tax slabs, rapid categories and settlement,
- * with F-key hotkeys. Totals come from POST /purchase-invoices/preview; F10 saves and posts in one call.
+ * with F-key hotkeys. Totals are estimated in the browser as lines are added, then replaced by
+ * POST /purchase-invoices/preview once the bill is complete; F10 saves and posts in one call.
  */
 export function PurchaseScreen() {
   const location = usePurchaseLocation();
   const context = usePurchaseContext();
   const { bill, dispatch } = usePurchaseBill();
   const preview = usePurchasePreview();
+  const { settlement, estimated } = usePurchaseSettlement(preview.data);
   const post = usePostPurchaseBill();
   const hold = useHoldPurchaseBill();
   const recall = useRecallPurchaseBill();
@@ -85,7 +88,8 @@ export function PurchaseScreen() {
           <SupplierCard />
           <ItemScanPanel actionError={actionError ? toApiError(actionError).message : null} postedNo={post.data?.purchase_entry_no ?? null} />
           <PurchaseSettlementPanel
-            preview={preview.data}
+            preview={settlement}
+            estimated={estimated}
             calculating={preview.pending || preview.isFetching}
             problem={problem}
             posting={post.isPending}
@@ -95,7 +99,7 @@ export function PurchaseScreen() {
         </div>
         <div className="flex min-w-0 flex-col gap-4">
           <InwardItemsPanel
-            preview={preview.data}
+            preview={settlement}
             busy={busy}
             manualRow={manualRow}
             onManualRow={onManualRow}
@@ -107,7 +111,7 @@ export function PurchaseScreen() {
             onClear={onClear}
             onScan={handlers.scan}
           />
-          <PurchaseTaxSlabStrip slabs={preview.data?.summary.tax_slabs} link={bill.link} hasLines={bill.lines.length > 0} />
+          <PurchaseTaxSlabStrip slabs={settlement?.summary.tax_slabs} link={bill.link} hasLines={bill.lines.length > 0} />
           <CategoryPanel />
         </div>
       </div>
